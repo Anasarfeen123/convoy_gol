@@ -1,116 +1,60 @@
-# Convoy: Advanced Game of Life Engine
+# Convoy
 
-A visually polished and feature-rich implementation of Conway’s Game of Life and other cellular automata rules, developed in Python using the Pygame framework.
+Conway's Game of Life and seven related rule sets, running fullscreen in Python. Cells change colour as they age, so you can see which parts of a pattern are stable and which have just been born.
 
-![Project Status](https://img.shields.io/badge/status-active-brightgreen)
-![Python Version](https://img.shields.io/badge/python-3.7%2B-blue)
+<p align="center"><img src="rec1.gif" width="720" alt="The Game of Life running, with cells changing colour as they age"></p>
 
----
+## Run it
 
-## ✨ Unique Features
+You need Python 3.8 or newer.
 
-- **Multiple Rule Sets**: Switch between 8 different cellular automata behaviors (Maze, HighLife, Replicator, etc.) in real-time.
-- **Adaptive Aging System**: Cells change color dynamically based on their lifespan, transitioning from vibrant greens to deep reds as they survive.
-- **Fullscreen Experience**: Automatically detects system resolution for an immersive, centered simulation.
-- **Interactive Editing**: Pause the simulation at any time to manually toggle cells, randomize the board, or clear the grid.
+```bash
+git clone https://github.com/Anasarfeen123/convoy_gol.git
+cd convoy_gol
+pip install -r requirements.txt
+python main.py
+```
 
----
+## Controls
 
-## 🎮 Controls
+| Input | Action |
+|---|---|
+| <kbd>Space</kbd> | Pause or resume |
+| <kbd>1</kbd> to <kbd>8</kbd> | Switch rules |
+| Click, while paused | Turn a cell on or off |
+| <kbd>R</kbd>, while paused | Fill the board with 100 random cells |
+| <kbd>C</kbd>, while paused | Clear the board |
+| <kbd>Esc</kbd> | Quit |
 
-Navigate the simulation using the following keyboard and mouse commands:
+## The rules
 
-| Command | Action |
-| :--- | :--- |
-| `Space` | **Pause / Resume** simulation |
-| `1 - 8` | **Switch Rules** (e.g., 1: GOL, 6: Maze, 7: Replicator) |
-| `Mouse Click` | **Toggle Cell** state (available while paused) |
-| `R` | **Randomize** board with 100 random cells (while paused) |
-| `C` | **Clear** entire board (while paused) |
-| `Esc` | **Quit** game |
+**B** is how many living neighbours bring a dead cell to life. **S** is how many keep a living cell alive.
 
----
+| Key | Rule | B/S | What it does |
+|---|---|---|---|
+| <kbd>1</kbd> | Game of Life | B3/S23 | The original |
+| <kbd>2</kbd> | HighLife | B36/S23 | Like Life, with a small pattern that copies itself |
+| <kbd>3</kbd> | Day & Night | B3678/S34678 | Living and dead cells behave the same way |
+| <kbd>4</kbd> | Seeds | B2/S | Every cell dies at once, yet patterns explode outwards |
+| <kbd>5</kbd> | Life Without Death | B3/S012345678 | Cells never die |
+| <kbd>6</kbd> | Maze | B3/S12345 | Grows winding corridors |
+| <kbd>7</kbd> | Replicator | B1357/S1357 | Every pattern copies itself |
+| <kbd>8</kbd> | 34 Life | B34/S34 | Cells are born and survive with 3 or 4 neighbours |
 
-## 🧬 Supported Rules
+## See each one
 
-Explore different mathematical universes by pressing keys `1` through `8`:
+| | |
+|---|---|
+| **HighLife**<br><img src="rec2.gif" alt="HighLife"> | **Day & Night**<br><img src="rec3.gif" alt="Day and Night"> |
+| **Seeds**<br><img src="rec4.gif" alt="Seeds"> | **Life Without Death**<br><img src="rec5.gif" alt="Life Without Death"> |
+| **Maze**<br><img src="rec6.gif" alt="Maze"> | **Replicator**<br><img src="rec7.gif" alt="Replicator"> |
+| **34 Life**<br><img src="rec8.gif" alt="34 Life"> | |
 
-1. **Classic GOL**: The standard Conway rules.
-2. **HighLife**: Similar to GOL but with B36/S23.
-3. **Day & Night**: A symmetric rule where dead and live cells behave similarly.
-4. **Seed**: Every live cell dies, but new ones are born from 2 neighbors.
-5. **Life Without Death**: Cells never die; they only spread.
-6. **Maze**: Generates complex, maze-like corridors.
-7. **Replicator**: Every pattern eventually replicates itself.
-8. **34**: Patterns stabilize into unique "34" blocks.
+## How it's organised
 
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Python 3.7 or higher
-- NumPy
-- Pygame
-
-### Installation
-
-1. Clone the repository or download the source files.
-2. Install the required dependencies:
-   
-   ```bash
-   pip install pygame numpy
-   ```
-
-### Running the Simulation
-
-Launch the engine by running main.py:
-
-   ```bash
-   python main.py
-   ```
-
----
-
-## 📂 Project Structure
-
-- `main.py`: The primary entry point containing the game loop and aging logic.
-
-- `rules.py`: Dictionary of rule sets and the logic for generation updates.
-
-- `board.py`: Utilities for grid construction, neighbor counting, and randomization.
-
-- `gui.py`: Lightweight version of the interface focused on basic visualization.
-
----
-
-## 📸 Screenshots
-
-**Game Of Life:**
-![Game Of Life](rec1.gif)
-
-**HighLife:**
-![HighLife](rec2.gif)
-
-**DaynNight:**
-![DaynNight](rec3.gif)
-
-**Seed:**
-![Seed](rec4.gif)
-
-**Life Without Death:**
-![Life Without Death](rec5.gif)
-
-**Maze:**
-![Maze](rec6.gif)
-
-**Replicator:**
-![Replicator](rec7.gif)
-
-**34:**
-
-![34](rec8.gif)
-
----
-Developed by **Anas Arfeen!**
+| File | What it does |
+|---|---|
+| `main.py` | The window, controls and cell ageing |
+| `rules.py` | The eight rule sets |
+| `board.py` | Builds the board and counts neighbours |
+| `gui.py` | An earlier, simpler version of the window |
