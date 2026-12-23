@@ -1,8 +1,14 @@
+<div align="center">
+
 # Convoy
 
 Conway's Game of Life and seven related rule sets, running fullscreen in Python. Cells change colour as they age, so you can see which parts of a pattern are stable and which have just been born.
 
-<p align="center"><img src="rec1.gif" width="720" alt="The Game of Life running, with cells changing colour as they age"></p>
+[![Play the browser version](https://img.shields.io/badge/Play%20the%20browser%20version-a84b00?style=for-the-badge)](https://anasarfeen123.github.io/arcade/)
+
+<img src="rec1.gif" width="720" alt="The Game of Life running, with cells changing colour as they age">
+
+</div>
 
 ## Run it
 
